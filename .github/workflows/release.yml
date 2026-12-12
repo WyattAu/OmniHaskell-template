@@ -7,6 +7,9 @@ on:
     tags: ["v*"]
 
 
+permissions:
+  contents: read
+
 jobs:
   binaries:
     permissions:
@@ -22,6 +25,7 @@ jobs:
           - os: macos-latest
             ghc: "9.8.4"
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     if: ${{ github.repository_owner == 'WyattAu' }}
     steps:
       - name: Harden Runner
@@ -55,6 +59,7 @@ jobs:
   sbom:
     name: SBOM (CycloneDX)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
