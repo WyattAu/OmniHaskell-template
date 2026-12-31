@@ -16,11 +16,19 @@ Project: **OmniHaskell-template** — a member of the WyattAu Omni template fami
 
 ## Stack
 
-$2
+- GHC 9.8 + `cabal-install` (flake `ghcPkgs` baseline — ADR-0002); `*.cabal` / `cabal.project` are the source of truth
+- `cabal-fmt` for formatting, `weeder` for dead-code policy; `scripts/*` under GNU `make`
 
 ## Commands
 
-$3
+- `make build` (`./scripts/build.sh`)
+- `make test` (`./scripts/test.sh`)
+- `make lint` (`./scripts/lint.sh`)
+- `make fmt` / `make fmt-check` (cabal-fmt)
+- `make weeder` (`./scripts/weeder.sh`)
+- `make docs` (`./scripts/docs.sh`)
+- `make contract` (`./scripts/check-contract.sh`)
+- - CI gate: `make ci` = `contract fmt-check lint build test`
 
 - `make bench` (perf budget vs committed baseline) / `make bench-update`
 
